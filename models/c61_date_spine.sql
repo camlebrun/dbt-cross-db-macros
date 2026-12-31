@@ -1,0 +1,1 @@
+select concat(cast(count(*) as {{ dbt.type_string() }}), ' ', cast(cast(min(date_day) as date) as {{ dbt.type_string() }}), ' ', cast(cast(max(date_day) as date) as {{ dbt.type_string() }})) as r from ({{ dbt.date_spine('day', "cast('2024-01-01' as date)", "cast('2024-02-01' as date)") }}) as t

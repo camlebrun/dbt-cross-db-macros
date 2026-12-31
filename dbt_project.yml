@@ -1,0 +1,4 @@
+name: xdb
+version: "1.0"
+profile: xdb
+model-paths: [models]

@@ -1,0 +1,35 @@
+xdb:
+  target: duckdb
+  outputs:
+    duckdb:
+      type: duckdb
+      path: xdb.duckdb
+    bigquery:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('DBT_BQ_PROJECT', 'unset') }}"
+      dataset: xdb_compile_only   # jamais créé : on compile, on ne matérialise rien
+      location: "{{ env_var('DBT_BQ_LOCATION', 'EU') }}"
+    postgres:
+      type: postgres
+      host: 127.0.0.1
+      port: 55432
+      user: xdb
+      password: xdb
+      dbname: xdb
+      schema: public
+    trino:
+      type: trino
+      method: none
+      user: xdb
+      host: 127.0.0.1
+      port: 58080
+      database: memory
+      schema: default
+    clickhouse:
+      type: clickhouse
+      host: 127.0.0.1
+      port: 58123
+      user: xdb
+      password: xdb
+      schema: xdb

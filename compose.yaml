@@ -1,0 +1,14 @@
+# Moteurs locaux du banc d'essai. Ports ouverts sur la machine seulement ; identifiants jetables.
+name: dbt-cross-db-macros
+services:
+  postgres:
+    image: postgres:17.12
+    environment: {POSTGRES_USER: xdb, POSTGRES_PASSWORD: xdb, POSTGRES_DB: xdb}
+    ports: ["127.0.0.1:55432:5432"]
+  trino:
+    image: trinodb/trino:484
+    ports: ["127.0.0.1:58080:8080"]
+  clickhouse:
+    image: clickhouse/clickhouse-server:26.12.13.5
+    environment: {CLICKHOUSE_USER: xdb, CLICKHOUSE_PASSWORD: xdb, CLICKHOUSE_DB: xdb}
+    ports: ["127.0.0.1:58123:8123"]
