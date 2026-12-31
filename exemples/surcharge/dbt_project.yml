@@ -1,0 +1,4 @@
+# Projet à part : ici, dbt.date_trunc est remplacée partout. Les autres exemples gardent celle de dbt.
+name: surcharge
+version: "1.0"
+profile: xdb
