@@ -53,6 +53,25 @@ Les identifiants de `compose.yaml` et `profiles.yml` sont jetables. Les ports ne
 - Des valeurs écrites en dur, pas des données de production.
 - Certains cas sortent volontairement du cadre prévu (apostrophe non échappée, date impossible, `last_day` à l'année) : ils montrent un comportement, pas un défaut de la macro.
 
+## Macros maison pour les écarts
+
+Le dossier [exemples](exemples) est un petit projet dbt à part. Il contient un modèle portable et des macros qui corrigent certains écarts, chacune avec ses tests.
+
+| Macro | `dispatch` | Ce qu'elle fait |
+|---|---|---|
+| `week_start` | oui | La semaine commence le lundi partout |
+| `weeks_between` | non | Nombre de semaines entre deux dates. Échoue sur ClickHouse si une date est `NULL` |
+| `to_utc` | oui | Texte avec décalage horaire vers un horodatage UTC |
+| `safe_right` | non | Derniers caractères, même si le texte est plus court |
+| `safe_int` | oui | Texte vers entier, `NULL` si la valeur est invalide |
+
+`safe_int` ne donne pas le même résultat partout : `'12.5'` devient 13 sur DuckDB et `NULL` ailleurs, `' 7 '` donne `NULL` sur ClickHouse et 7 ailleurs, et `'3000000000'` ne passe que sur BigQuery. Sur Postgres, elle demande la version 16 ou plus récente, et une colonne plutôt qu'une constante.
+
+```bash
+cd exemples
+uv run dbt test --profiles-dir .. --target duckdb   # ou bigquery, postgres, trino, clickhouse
+```
+
 ## Ajouter un cas
 
 Ajouter une ligne dans [scripts/cases.py](scripts/cases.py) : le nom de la macro, une description, et un `select` dbt qui renvoie une colonne `r`. Puis relancer avec `--update`. Le dossier `models/` est généré à partir de ce fichier.

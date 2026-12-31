@@ -1,0 +1,6 @@
+name: exemples
+version: "1.0"
+profile: xdb
+model-paths: [models]
+test-paths: [tests]
+macro-paths: [macros]
